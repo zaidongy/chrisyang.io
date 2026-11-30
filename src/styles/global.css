@@ -506,6 +506,21 @@ body.post-page::before {
   color: var(--text-dim);
 }
 
+.post-summary {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-left: 2px solid var(--green);
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.post-summary p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
 .post-body {
   margin-top: 32px;
   font-size: 15px;

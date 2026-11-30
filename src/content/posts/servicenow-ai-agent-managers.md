@@ -3,6 +3,7 @@ title: "AI Driven Development in ServiceNow"
 pubDate: 2026-05-11
 description: "ServiceNow's Fluent SDK turns XML configs into code, letting AI tools like Claude Code drive development. Here's why that means hiring for ServiceNow is about to shift from developers to agent managers."
 tag: "servicenow"
+summary: "ServiceNow's Fluent SDK turns XML metadata into real code, which is what finally lets LLM tools like Claude Code and Cursor read, write, and deploy platform changes directly. The strategic consequence is a hiring shift from ServiceNow developers toward agent managers who design system behavior instead of writing individual scripts."
 ---
 
 ServiceNow has enabled agent-based development through product features like external IDs and AI IDs, unlocking AI-driven development that lets LLMs interact directly with the ServiceNow platform. Their recent community article on [building apps via Claude Code and the ServiceNow SDK](https://www.servicenow.com/community/developer-advocate-blog/building-servicenow-apps-via-claude-code-and-the-servicenow-sdk/ba-p/3525677) is a short, practical guide.

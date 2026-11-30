@@ -23,7 +23,7 @@ const posts = (await getCollection('posts')).sort(
             <span class="work-type">// {post.data.tag}</span>
             <h3><a href={`/posts/${post.id.replace(/\.md$/, '')}`} class="post-title-link">{post.data.title}</a></h3>
             <time class="post-date">{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>
-            <p>{post.data.description}</p>
+            <p>{post.data.summary ?? post.data.description}</p>
             <a href={`/posts/${post.id.replace(/\.md$/, '')}`} class="work-link">read post →</a>
           </div>
         ))}

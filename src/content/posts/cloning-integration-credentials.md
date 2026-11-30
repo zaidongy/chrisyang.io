@@ -3,6 +3,7 @@ title: "Cloning and Multi-Instance Integrations: Protecting Credentials Across Y
 pubDate: 2026-08-09
 description: "Instance clones wipe out whatever they copy down from production. If your integration credentials and endpoints aren't in the right tables, one clone can cause a production outage — or send test data to a live system."
 tag: "servicenow"
+summary: "Instance clones copy production down to sub-production, so any credential or endpoint living outside ServiceNow's preserved credential and OAuth tables gets overwritten and quietly points test instances at live systems. The fix is defaulting to OAuth 2.0 and Connection & Credential Aliases, then adding data preservers before an integration goes live rather than after the first post-clone incident."
 ---
 
 Every ServiceNow team knows the rhythm: production gets cloned down to sub-production instances on a regular cadence. It's how you keep Dev and QA representative of the real thing. But if your integrations store their configuration in the wrong place, that routine clone becomes an outage waiting to happen.
