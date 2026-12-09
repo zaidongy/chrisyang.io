@@ -560,6 +560,19 @@ body.post-page::before {
   margin-bottom: 8px;
 }
 
+.post-body ul ul {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.post-body li > p {
+  margin-bottom: 0;
+}
+
+.post-body ul > li > p > strong {
+  color: var(--text);
+}
+
 .post-body code {
   font-family: var(--font-mono);
   font-size: 13px;
