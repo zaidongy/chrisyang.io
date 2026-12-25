@@ -10,7 +10,7 @@ const posts = (await getCollection('posts'))
   .slice(0, 4);
 ---
 
-<Layout title="chrisyang.io">
+<Layout title="chrisyang.io" class="home-page">
   <Fragment slot="head">
     <script is:inline>
       (function () {
@@ -120,78 +120,81 @@ const posts = (await getCollection('posts'))
       </div>
     </section>
 
-    <section id="about" class="section">
-      <div class="section-inner">
-        <h2 class="section-heading reveal">/about</h2>
-        <div class="about-content">
-          <div class="about-grid">
-            <div class="about-stat reveal">
-              <span class="about-stat-label">experience</span>
-              <span class="about-stat-value">12 years in ServiceNow</span>
+    <div class="about-slide">
+      <section id="about" class="section">
+        <div class="section-inner">
+          <h2 class="section-heading reveal">/about</h2>
+          <div class="about-content">
+            <div class="about-grid">
+              <div class="about-stat reveal">
+                <span class="about-stat-label">experience</span>
+                <span class="about-stat-value">12 years in ServiceNow</span>
+              </div>
+              <div class="about-stat reveal">
+                <span class="about-stat-label">credential</span>
+                <span class="about-stat-value">Certified Technical Architect</span>
+              </div>
+              <div class="about-stat reveal">
+                <span class="about-stat-label">speaking</span>
+                <span class="about-stat-value">2x Knowledge conference speaker</span>
+              </div>
+              <div class="about-stat reveal">
+                <span class="about-stat-label">focus</span>
+                <span class="about-stat-value">AI Native and automating with ServiceNow</span>
+              </div>
             </div>
-            <div class="about-stat reveal">
-              <span class="about-stat-label">credential</span>
-              <span class="about-stat-value">Certified Technical Architect</span>
+            <div class="about-links">
+              <a href="https://www.linkedin.com/in/zaidongy/" target="_blank" rel="noopener" class="about-link">linkedin -&gt;</a>
+              <a href="https://github.com/zaidongy" target="_blank" rel="noopener" class="about-link">github -&gt;</a>
+              <a href="mailto:chris@chrisyang.io" class="about-link">email -&gt;</a>
             </div>
-            <div class="about-stat reveal">
-              <span class="about-stat-label">speaking</span>
-              <span class="about-stat-value">2x Knowledge conference speaker</span>
-            </div>
-            <div class="about-stat reveal">
-              <span class="about-stat-label">focus</span>
-              <span class="about-stat-value">AI Native and automating with ServiceNow</span>
-            </div>
-          </div>
-          <div class="about-links">
-            <a href="https://www.linkedin.com/in/zaidongy/" target="_blank" rel="noopener" class="about-link">linkedin -&gt;</a>
-            <a href="https://github.com/zaidongy" target="_blank" rel="noopener" class="about-link">github -&gt;</a>
-            <a href="mailto:chris@chrisyang.io" class="about-link">email -&gt;</a>
-          </div>
 
-          <form
-            class="contact-form reveal"
-            name="contact"
-            method="POST"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
-            id="contact-form"
-          >
-            <input type="hidden" name="form-name" value="contact" />
-            <p class="contact-honeypot" aria-hidden="true">
-              <label>
-                Don’t fill this out if you're human:
-                <input name="bot-field" tabindex="-1" autocomplete="off" />
+            <form
+              class="contact-form reveal"
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              id="contact-form"
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <p class="contact-honeypot" aria-hidden="true">
+                <label>
+                  Don’t fill this out if you're human:
+                  <input name="bot-field" tabindex="-1" autocomplete="off" />
+                </label>
+              </p>
+              <div class="contact-row">
+                <label class="contact-field">
+                  <span>Name</span>
+                  <input type="text" name="name" id="contact-name" required autocomplete="name" />
+                </label>
+                <label class="contact-field">
+                  <span>Email</span>
+                  <input type="email" name="email" id="contact-email" required autocomplete="email" />
+                </label>
+              </div>
+              <label class="contact-field contact-field-message">
+                <span>Message</span>
+                <textarea name="message" id="contact-message" required rows="3"></textarea>
               </label>
-            </p>
-            <div class="contact-row">
-              <label class="contact-field">
-                <span>Name</span>
-                <input type="text" name="name" id="contact-name" required autocomplete="name" />
-              </label>
-              <label class="contact-field">
-                <span>Email</span>
-                <input type="email" name="email" id="contact-email" required autocomplete="email" />
-              </label>
-            </div>
-            <label class="contact-field contact-field-message">
-              <span>Message</span>
-              <textarea name="message" id="contact-message" required rows="5"></textarea>
-            </label>
-            <button class="contact-submit" id="contact-submit" type="submit">send message -&gt;</button>
-            <p class="contact-status" id="contact-status" role="status" hidden></p>
-          </form>
+              <button class="contact-submit" id="contact-submit" type="submit">send message -&gt;</button>
+              <p class="contact-status" id="contact-status" role="status" hidden></p>
+            </form>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <footer class="footer">
-      <span>© 2026 Chris Yang. All rights reserved.</span>
-      <span>built with ☕ and astro</span>
-    </footer>
+      <footer class="footer">
+        <span>© 2026 Chris Yang. All rights reserved.</span>
+        <span>built with ☕ and astro</span>
+      </footer>
+    </div>
   </div>
 </Layout>
 
 <script src="../scripts/terminal.js"></script>
 <script src="../scripts/contact-form.js"></script>
 <script src="../scripts/scroll-animations.js"></script>
+<script src="../scripts/nav-active.js"></script>
 <script src="../scripts/theme-toggle.js"></script>
