@@ -1,7 +1,6 @@
 const introGate = document.getElementById('intro-gate');
 const introEnter = document.getElementById('intro-enter');
-const line1 = document.getElementById('intro-line-1');
-const line2 = document.getElementById('intro-line-2');
+const promptText = document.getElementById('intro-prompt-text');
 const portfolio = document.getElementById('portfolio');
 
 const isTouchDevice =
@@ -17,16 +16,10 @@ const shouldPlayIntro =
   !hasSeenIntro &&
   !hasHash;
 
-const LINES = [
-  { el: line1, text: '> chrisyang.io' },
-  { el: line2, text: '> servicenow cta // builder // writer' },
-];
-
 let entered = false;
-let typingDone = false;
 
 function revealPortfolio() {
-  document.documentElement.classList.remove('intro-pending', 'intro-leaving');
+  document.documentElement.classList.remove('intro-pending', 'intro-leaving', 'intro-boom');
   if (introGate) {
     introGate.style.display = 'none';
     introGate.setAttribute('aria-hidden', 'true');
@@ -41,8 +34,7 @@ function skipIntro() {
 }
 
 function enter() {
-  if (entered) return;
-  if (!typingDone) return;
+  if (entered || !shouldPlayIntro) return;
   entered = true;
   sessionStorage.setItem('intro-seen', '1');
 
@@ -52,56 +44,24 @@ function enter() {
   }
 
   document.documentElement.classList.add('intro-leaving');
-  document.documentElement.classList.remove('intro-pending');
+
+  window.setTimeout(() => {
+    document.documentElement.classList.add('intro-boom');
+    document.documentElement.classList.remove('intro-pending');
+  }, 160);
 
   window.setTimeout(() => {
     revealPortfolio();
-  }, 620);
-}
-
-function showEnterButton() {
-  if (!introEnter) return;
-  introEnter.hidden = false;
-  introEnter.textContent = isTouchDevice ? '[ Tap to Enter ]' : '[ Press Enter ]';
-  typingDone = true;
-  introEnter.focus();
-}
-
-function typeLines(done) {
-  const totalChars = LINES.reduce((sum, line) => sum + line.text.length, 0);
-  const speed = Math.max(8, Math.round(900 / totalChars));
-  let lineIndex = 0;
-  let charIndex = 0;
-
-  const tick = () => {
-    const current = LINES[lineIndex];
-    if (!current || !current.el) {
-      done();
-      return;
-    }
-    if (charIndex < current.text.length) {
-      current.el.textContent += current.text[charIndex];
-      charIndex += 1;
-      window.setTimeout(tick, speed);
-      return;
-    }
-    lineIndex += 1;
-    charIndex = 0;
-    if (lineIndex < LINES.length) {
-      window.setTimeout(tick, speed);
-    } else {
-      done();
-    }
-  };
-
-  tick();
+  }, 520);
 }
 
 if (!shouldPlayIntro) {
   skipIntro();
 } else if (introGate) {
   introGate.setAttribute('aria-hidden', 'false');
-  typeLines(showEnterButton);
+  if (promptText) {
+    promptText.textContent = isTouchDevice ? '$ ... tap to enter' : '$ ... press enter';
+  }
 }
 
 if (introEnter) {

@@ -40,17 +40,11 @@ const posts = (await getCollection('posts'))
   </Fragment>
 
   <div class="intro-gate" id="intro-gate" aria-hidden="true">
-    <div class="intro-card" role="dialog" aria-labelledby="intro-host" aria-modal="true">
-      <div class="intro-titlebar">
-        <span class="intro-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="intro-host" id="intro-host">chrisyang.io</span>
-      </div>
-      <div class="intro-body">
-        <div class="intro-line" id="intro-line-1"></div>
-        <div class="intro-line intro-line-dim" id="intro-line-2"></div>
-        <button class="intro-enter" id="intro-enter" type="button" hidden>[ Press Enter ]</button>
-      </div>
-    </div>
+    <button class="intro-prompt" id="intro-enter" type="button">
+      <span class="intro-prompt-text" id="intro-prompt-text">$ ... press enter</span>
+      <kbd class="intro-keycap" aria-hidden="true">↵</kbd>
+      <span class="intro-cursor" aria-hidden="true">_</span>
+    </button>
   </div>
 
   <div class="portfolio" id="portfolio" role="main">
@@ -63,7 +57,7 @@ const posts = (await getCollection('posts'))
         <p class="hero-creds">12 yrs ServiceNow · Certified Technical Architect · 2x Knowledge Speaker</p>
         <div class="hero-actions">
           <a href="#posts" class="btn-primary">read posts</a>
-          <a href="mailto:chris@chrisyang.io" class="hero-contact">get in touch</a>
+          <a href="#about" class="hero-contact" id="hero-contact">get in touch</a>
         </div>
       </div>
     </section>
@@ -153,6 +147,39 @@ const posts = (await getCollection('posts'))
             <a href="https://github.com/zaidongy" target="_blank" rel="noopener" class="about-link">github -&gt;</a>
             <a href="mailto:chris@chrisyang.io" class="about-link">email -&gt;</a>
           </div>
+
+          <form
+            class="contact-form reveal"
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            id="contact-form"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="contact-honeypot" aria-hidden="true">
+              <label>
+                Don’t fill this out if you're human:
+                <input name="bot-field" tabindex="-1" autocomplete="off" />
+              </label>
+            </p>
+            <div class="contact-row">
+              <label class="contact-field">
+                <span>Name</span>
+                <input type="text" name="name" id="contact-name" required autocomplete="name" />
+              </label>
+              <label class="contact-field">
+                <span>Email</span>
+                <input type="email" name="email" id="contact-email" required autocomplete="email" />
+              </label>
+            </div>
+            <label class="contact-field contact-field-message">
+              <span>Message</span>
+              <textarea name="message" id="contact-message" required rows="5"></textarea>
+            </label>
+            <button class="contact-submit" id="contact-submit" type="submit">send message -&gt;</button>
+            <p class="contact-status" id="contact-status" role="status" hidden></p>
+          </form>
         </div>
       </div>
     </section>
@@ -165,5 +192,6 @@ const posts = (await getCollection('posts'))
 </Layout>
 
 <script src="../scripts/terminal.js"></script>
+<script src="../scripts/contact-form.js"></script>
 <script src="../scripts/scroll-animations.js"></script>
 <script src="../scripts/theme-toggle.js"></script>
