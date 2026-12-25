@@ -31,6 +31,10 @@
     } else {
       html.removeAttribute('data-theme');
     }
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) {
+      themeColor.setAttribute('content', theme === 'light' ? '#f8f9fa' : '#0a0a0a');
+    }
     updateToggleIcon(theme);
   }
 

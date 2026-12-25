@@ -7,6 +7,7 @@ const { variant = 'page' } = Astro.props;
 const isHome = variant === 'home';
 ---
 
+<div class="nav-shield" aria-hidden="true"></div>
 <nav class:list={['nav', { 'nav-post': !isHome }]}>
   <a href={isHome ? '#' : '/'} class="nav-brand" id={isHome ? 'nav-home' : undefined}>~/chrisyang</a>
   <div class="nav-links">

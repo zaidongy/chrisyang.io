@@ -8,7 +8,8 @@
 }
 
 :root {
-  --nav-height: 56px;
+  --nav-bar-height: 56px;
+  --nav-height: calc(var(--nav-bar-height) + env(safe-area-inset-top, 0px));
   --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", "Fira Code", Consolas, monospace;
   --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
 
@@ -31,8 +32,16 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-mono);
-  overflow-x: clip;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: visible;
+  overflow-y: visible;
 }
 
 html {
@@ -141,6 +150,7 @@ html.intro-leaving.intro-boom .intro-gate {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  padding-top: var(--nav-height);
   opacity: 1;
   transform: none;
 }
@@ -162,20 +172,52 @@ html.intro-boom .portfolio {
 }
 
 /* Nav */
-.nav {
-  position: sticky;
+.nav-shield {
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background-color: var(--bg);
+  z-index: 19;
+  pointer-events: none;
+}
+
+.nav {
+  position: fixed;
+  top: 0 !important;
+  left: 0;
+  right: 0;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: var(--nav-height);
-  padding: 0 32px;
+  padding: env(safe-area-inset-top, 0px) 32px 0;
   background-color: var(--bg-nav);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   z-index: 20;
   font-size: 13px;
+}
+
+html.intro-pending .nav,
+html.intro-pending .nav-shield {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.intro-boom .nav,
+html.intro-boom .nav-shield {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.intro-boom .nav {
+  pointer-events: auto;
 }
 
 .nav-brand {
@@ -712,6 +754,7 @@ body.post-page {
 body.post-page {
   display: flex;
   flex-direction: column;
+  padding-top: var(--nav-height);
 }
 
 body.post-page::before {
@@ -719,8 +762,10 @@ body.post-page::before {
 }
 
 .nav-post {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
 }
 
@@ -933,6 +978,8 @@ body.post-page::before {
   html.intro-leaving .intro-gate,
   html.intro-leaving .intro-prompt,
   html.intro-boom .portfolio,
+  html.intro-boom .nav,
+  html.intro-boom .nav-shield,
   .intro-cursor,
   .js .reveal {
     transition: none;
@@ -950,7 +997,7 @@ body.post-page::before {
 /* Mobile */
 @media (max-width: 767px) {
   html.home-page { scroll-snap-type: y proximity; }
-  .nav { padding: 0 16px; font-size: 12px; }
+  .nav { padding: env(safe-area-inset-top, 0px) 16px 0; font-size: 12px; }
   .nav-links { gap: 12px; }
   .hero { padding: 64px 16px 48px; }
   .section { padding: 48px 16px; }
