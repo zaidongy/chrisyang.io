@@ -872,6 +872,11 @@ body.post-page::before {
   transform: none;
 }
 
+.js .reveal.reveal-instant,
+.js .reveal.reveal-instant.is-visible {
+  transition: none;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
