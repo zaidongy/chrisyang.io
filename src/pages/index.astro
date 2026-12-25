@@ -33,6 +33,11 @@ const posts = (await getCollection('posts'))
           pointer-events: auto !important;
           transform: none !important;
         }
+        html.intro-pending .nav {
+          opacity: 1 !important;
+          visibility: visible !important;
+          pointer-events: auto !important;
+        }
         html.intro-pending,
         html.intro-pending body { overflow: auto !important; }
       </style>
@@ -47,9 +52,9 @@ const posts = (await getCollection('posts'))
     </button>
   </div>
 
-  <div class="portfolio" id="portfolio" role="main">
-    <SiteNav variant="home" />
+  <SiteNav variant="home" />
 
+  <div class="portfolio" id="portfolio" role="main">
     <section class="hero">
       <div class="hero-inner">
         <h1 class="hero-title">chris<span class="green">yang</span></h1>
