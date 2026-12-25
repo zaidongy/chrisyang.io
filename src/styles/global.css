@@ -32,8 +32,16 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-mono);
-  overflow-x: clip;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: visible;
+  overflow-y: visible;
 }
 
 html {
@@ -164,9 +172,20 @@ html.intro-boom .portfolio {
 }
 
 /* Nav */
-.nav {
+.nav-shield {
   position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background-color: var(--bg);
+  z-index: 19;
+  pointer-events: none;
+}
+
+.nav {
+  position: fixed;
+  top: 0 !important;
   left: 0;
   right: 0;
   width: 100%;
@@ -176,45 +195,29 @@ html.intro-boom .portfolio {
   height: var(--nav-height);
   padding: env(safe-area-inset-top, 0px) 32px 0;
   background-color: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   z-index: 20;
   font-size: 13px;
-  isolation: isolate;
 }
 
-.nav::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  height: 100vh;
-  height: 100lvh;
-  background-color: var(--bg);
-  pointer-events: none;
-}
-
-.nav::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  pointer-events: none;
-  z-index: -1;
-}
-
-html.intro-pending .nav {
+html.intro-pending .nav,
+html.intro-pending .nav-shield {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-html.intro-boom .nav {
+html.intro-boom .nav,
+html.intro-boom .nav-shield {
   opacity: 1;
   visibility: visible;
-  pointer-events: auto;
   transition: opacity 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.intro-boom .nav {
+  pointer-events: auto;
 }
 
 .nav-brand {
@@ -976,6 +979,7 @@ body.post-page::before {
   html.intro-leaving .intro-prompt,
   html.intro-boom .portfolio,
   html.intro-boom .nav,
+  html.intro-boom .nav-shield,
   .intro-cursor,
   .js .reveal {
     transition: none;
