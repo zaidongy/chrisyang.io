@@ -2,111 +2,189 @@
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import { formatPostDate, formatTag, isoDate, postSlug } from '../lib/site';
 
-const posts = await getCollection('posts');
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
 ---
 
-<Layout title="chrisyang.io">
-  <div class="screen" id="screen">
-    <div class="prompt-line" id="prompt-line">
-      <span class="prompt-dollar">$</span><span class="prompt-text" id="prompt-text"></span><span class="cursor" id="cursor">_</span>
-    </div>
-    <div class="portfolio" id="portfolio" role="main">
-      <!-- Nav -->
-      <nav class="nav">
-        <a href="#" class="nav-brand" id="nav-home">~/chrisyang</a>
-        <div class="nav-links">
-          <a href="#services">/services</a>
-          <a href="#posts">/posts</a>
-          <a href="#about">/about</a>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
-        </div>
-      </nav>
+<Layout title="chrisyang.io" class="home-page">
+  <Fragment slot="head">
+    <script is:inline>
+      (function () {
+        try {
+          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var seen = sessionStorage.getItem('intro-seen');
+          var hash = window.location.hash;
+          if (!reduced && !seen && !hash) {
+            document.documentElement.classList.add('intro-pending');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <noscript>
+      <style>
+        html.intro-pending .intro-gate { display: none !important; }
+        html.intro-pending #portfolio {
+          opacity: 1 !important;
+          visibility: visible !important;
+          pointer-events: auto !important;
+          transform: none !important;
+        }
+        html.intro-pending,
+        html.intro-pending body { overflow: auto !important; }
+      </style>
+    </noscript>
+  </Fragment>
 
-      <!-- Hero -->
-      <section class="hero">
-        <div class="hero-inner">
-          <h1 class="hero-title">chris<span class="green">yang</span></h1>
-          <p class="hero-sub">turning complexity into clarity on the servicenow platform on and off the clock.</p>
-        </div>
-      </section>
+  <div class="intro-gate" id="intro-gate" aria-hidden="true">
+    <button class="intro-prompt" id="intro-enter" type="button">
+      <span class="intro-prompt-text" id="intro-prompt-text">$ ... press enter</span>
+      <kbd class="intro-keycap" aria-hidden="true">↵</kbd>
+      <span class="intro-cursor" aria-hidden="true">_</span>
+    </button>
+  </div>
 
-      <!-- Services -->
-      <section id="services" class="section">
-        <div class="section-inner">
-          <h2 class="section-heading">/services</h2>
-          <div class="services">
-            <div class="service">
-              <span class="service-num">01</span>
+  <div class="portfolio" id="portfolio" role="main">
+    <SiteNav variant="home" />
+
+    <section class="hero">
+      <div class="hero-inner">
+        <h1 class="hero-title">chris<span class="green">yang</span></h1>
+        <p class="hero-sub">turning complexity into clarity on the servicenow platform on and off the clock.</p>
+        <p class="hero-creds">12 yrs ServiceNow · Certified Technical Architect · 2x Knowledge Speaker</p>
+        <div class="hero-actions">
+          <a href="#posts" class="btn-primary">read posts</a>
+          <a href="#about" class="hero-contact" id="hero-contact">get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="section-inner">
+        <h2 class="section-heading reveal">/services</h2>
+        <div class="services">
+          <div class="service reveal">
+            <span class="service-num">01</span>
+            <div class="service-copy">
               <h3>/platform development</h3>
               <p>Building scalable applications on the ServiceNow platform — from custom apps to integrations that actually work.</p>
             </div>
-            <div class="service">
-              <span class="service-num">02</span>
+          </div>
+          <div class="service reveal">
+            <span class="service-num">02</span>
+            <div class="service-copy">
               <h3>/automation & workflows</h3>
               <p>Designing flows that eliminate manual processes. If you're doing it twice, it should be automated.</p>
             </div>
-            <div class="service">
-              <span class="service-num">03</span>
+          </div>
+          <div class="service reveal">
+            <span class="service-num">03</span>
+            <div class="service-copy">
               <h3>/system architecture</h3>
               <p>Structuring data models, integrations, and governance so the platform doesn't become the problem.</p>
             </div>
-            <div class="service">
-              <span class="service-num">04</span>
+          </div>
+          <div class="service reveal">
+            <span class="service-num">04</span>
+            <div class="service-copy">
               <h3>/developer experience</h3>
               <p>Tooling, CI/CD, and practices that make building on the platform feel like building anywhere else.</p>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Posts -->
-      <section id="posts" class="section">
-        <div class="section-inner">
-          <h2 class="section-heading">/posts</h2>
-          <div class="work-slider" id="work-slider">
-            {posts.map((post, i) => (
-              <div class:list={['work-card', { active: i === 0 }]} data-index={i}>
-                <div class="work-card-header">
-                  <span class="work-num">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="work-type">// {post.data.tag}</span>
-                </div>
-                <h3>{post.data.title}</h3>
-                <p>{post.data.description}</p>
-                <a href={`/posts/${post.id.replace(/\.md$/, '')}`} class="work-link">read post →</a>
-              </div>
-            ))}
-          </div>
-          <div class="work-nav">
-            <button id="work-prev" aria-label="Previous">&#8592;</button>
-            <span class="work-counter"><span id="work-current">1</span> / <span id="work-total">{posts.length}</span></span>
-            <button id="work-next" aria-label="Next">&#8594;</button>
-            <a href="/posts/" class="work-link work-see-all">see all →</a>
-          </div>
+    <section id="posts" class="section">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-heading reveal">/posts</h2>
+          <a href="/posts/" class="work-link section-see-all">see all -&gt;</a>
         </div>
-      </section>
+        <div class="posts-grid">
+          {posts.map((post) => (
+            <article class="post-card reveal">
+              <div class="post-card-meta">
+                <span class="work-type">// {formatTag(post.data.tag)}</span>
+                <time class="post-date" datetime={isoDate(post.data.pubDate)}>{formatPostDate(post.data.pubDate)}</time>
+              </div>
+              <h3><a href={`/posts/${postSlug(post.id)}`}>{post.data.title}</a></h3>
+              <p>{post.data.summary ?? post.data.description}</p>
+              <a href={`/posts/${postSlug(post.id)}`} class="work-link">read post -&gt;</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
 
-      <!-- About -->
+    <div class="about-slide">
       <section id="about" class="section">
         <div class="section-inner">
-          <h2 class="section-heading">/about</h2>
+          <h2 class="section-heading reveal">/about</h2>
           <div class="about-content">
-            <p class="about-bio">
-      <span class="bio-line">12 years in ServiceNow</span>
-      <span class="bio-line">Certified Technical Architect</span>
-      <span class="bio-line">2x Knowledge conference speaker</span>
-      <span class="bio-line">AI Native and automating with ServiceNow</span>
-    </p>
-            <div class="about-links">
-              <a href="https://www.linkedin.com/in/zaidongy/" target="_blank" rel="noopener" class="about-link">linkedin -></a>
-              <a href="https://github.com/zaidongy" target="_blank" rel="noopener" class="about-link">github -></a>
-              <a href="mailto:chris@chrisyang.io" class="about-link">email -></a>
+            <div class="about-grid">
+              <div class="about-stat reveal">
+                <span class="about-stat-label">experience</span>
+                <span class="about-stat-value">12 years in ServiceNow</span>
+              </div>
+              <div class="about-stat reveal">
+                <span class="about-stat-label">credential</span>
+                <span class="about-stat-value">Certified Technical Architect</span>
+              </div>
+              <div class="about-stat reveal">
+                <span class="about-stat-label">speaking</span>
+                <span class="about-stat-value">2x Knowledge conference speaker</span>
+              </div>
+              <div class="about-stat reveal">
+                <span class="about-stat-label">focus</span>
+                <span class="about-stat-value">AI Native and automating with ServiceNow</span>
+              </div>
             </div>
+            <div class="about-links">
+              <a href="https://www.linkedin.com/in/zaidongy/" target="_blank" rel="noopener" class="about-link">linkedin -&gt;</a>
+              <a href="https://github.com/zaidongy" target="_blank" rel="noopener" class="about-link">github -&gt;</a>
+              <a href="mailto:chris@chrisyang.io" class="about-link">email -&gt;</a>
+            </div>
+
+            <form
+              class="contact-form reveal"
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              id="contact-form"
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <p class="contact-honeypot" aria-hidden="true">
+                <label>
+                  Don’t fill this out if you're human:
+                  <input name="bot-field" tabindex="-1" autocomplete="off" />
+                </label>
+              </p>
+              <div class="contact-row">
+                <label class="contact-field">
+                  <span>Name</span>
+                  <input type="text" name="name" id="contact-name" required autocomplete="name" />
+                </label>
+                <label class="contact-field">
+                  <span>Email</span>
+                  <input type="email" name="email" id="contact-email" required autocomplete="email" />
+                </label>
+              </div>
+              <label class="contact-field contact-field-message">
+                <span>Message</span>
+                <textarea name="message" id="contact-message" required rows="3"></textarea>
+              </label>
+              <button class="contact-submit" id="contact-submit" type="submit">send message -&gt;</button>
+              <p class="contact-status" id="contact-status" role="status" hidden></p>
+            </form>
           </div>
         </div>
       </section>
 
-      <!-- Footer -->
       <footer class="footer">
         <span>© 2026 Chris Yang. All rights reserved.</span>
         <span>built with ☕ and astro</span>
@@ -116,5 +194,7 @@ const posts = await getCollection('posts');
 </Layout>
 
 <script src="../scripts/terminal.js"></script>
+<script src="../scripts/contact-form.js"></script>
 <script src="../scripts/scroll-animations.js"></script>
+<script src="../scripts/nav-active.js"></script>
 <script src="../scripts/theme-toggle.js"></script>

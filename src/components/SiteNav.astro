@@ -1,0 +1,18 @@
+---
+interface Props {
+  variant?: 'home' | 'page';
+}
+
+const { variant = 'page' } = Astro.props;
+const isHome = variant === 'home';
+---
+
+<nav class:list={['nav', { 'nav-post': !isHome }]}>
+  <a href={isHome ? '#' : '/'} class="nav-brand" id={isHome ? 'nav-home' : undefined}>~/chrisyang</a>
+  <div class="nav-links">
+    <a href={isHome ? '#services' : '/#services'}>/services</a>
+    <a href={isHome ? '#posts' : '/posts/'}>/posts</a>
+    <a href={isHome ? '#about' : '/#about'}>/about</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
+  </div>
+</nav>
