@@ -1,107 +1,134 @@
-const promptLine = document.getElementById('prompt-line');
-const promptText = document.getElementById('prompt-text');
-const cursor = document.getElementById('cursor');
+const introGate = document.getElementById('intro-gate');
+const introEnter = document.getElementById('intro-enter');
+const line1 = document.getElementById('intro-line-1');
+const line2 = document.getElementById('intro-line-2');
 const portfolio = document.getElementById('portfolio');
 
-const isTouchDevice = 'ontouchstart' in window || matchMedia('(pointer: coarse)').matches;
+const isTouchDevice =
+  matchMedia('(pointer: coarse)').matches ||
+  navigator.maxTouchPoints > 0 ||
+  'ontouchstart' in window;
 const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasSeenIntro = sessionStorage.getItem('intro-seen');
+const hasHash = Boolean(window.location.hash);
+const shouldPlayIntro =
+  document.documentElement.classList.contains('intro-pending') &&
+  !prefersReducedMotion &&
+  !hasSeenIntro &&
+  !hasHash;
 
-const dots = '...';
-const actionText = isTouchDevice ? ' tap to enter' : ' Press Enter';
+const LINES = [
+  { el: line1, text: '> chrisyang.io' },
+  { el: line2, text: '> servicenow cta // builder // writer' },
+];
 
-function typeString(text, speed, callback) {
-  let i = 0;
-  const interval = setInterval(() => {
-    if (i < text.length) {
-      promptText.textContent += text[i];
-      i++;
-    } else {
-      clearInterval(interval);
-      if (callback) callback();
-    }
-  }, speed);
+let entered = false;
+let typingDone = false;
+
+function revealPortfolio() {
+  document.documentElement.classList.remove('intro-pending', 'intro-leaving');
+  if (introGate) {
+    introGate.style.display = 'none';
+    introGate.setAttribute('aria-hidden', 'true');
+  }
+  if (portfolio) {
+    portfolio.dispatchEvent(new Event('portfolio-ready'));
+  }
 }
 
 function skipIntro() {
-  promptLine.style.display = 'none';
-  portfolio.classList.add('visible');
-  portfolio.dispatchEvent(new Event('portfolio-ready'));
+  revealPortfolio();
 }
-
-if (prefersReducedMotion || hasSeenIntro) {
-  skipIntro();
-} else {
-  setTimeout(() => {
-    let d = 0;
-    const dotInterval = setInterval(() => {
-      if (d < dots.length) {
-        promptText.textContent += dots[d];
-        d++;
-      } else {
-        clearInterval(dotInterval);
-        setTimeout(() => {
-          typeString(actionText, 70);
-        }, 300);
-      }
-    }, 300);
-  }, 100);
-}
-
-let entered = false;
 
 function enter() {
-  if (prefersReducedMotion || entered) return;
+  if (entered) return;
+  if (!typingDone) return;
   entered = true;
   sessionStorage.setItem('intro-seen', '1');
 
-  cursor.style.animation = 'none';
-  cursor.style.opacity = '1';
+  if (prefersReducedMotion) {
+    skipIntro();
+    return;
+  }
 
-  promptLine.classList.add('slide-out');
-  portfolio.classList.add('visible');
+  document.documentElement.classList.add('intro-leaving');
+  document.documentElement.classList.remove('intro-pending');
 
-  promptLine.addEventListener('animationend', () => {
-    promptLine.style.display = 'none';
-    portfolio.dispatchEvent(new Event('portfolio-ready'));
-  }, { once: true });
+  window.setTimeout(() => {
+    revealPortfolio();
+  }, 620);
 }
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') enter();
+function showEnterButton() {
+  if (!introEnter) return;
+  introEnter.hidden = false;
+  introEnter.textContent = isTouchDevice ? '[ Tap to Enter ]' : '[ Press Enter ]';
+  typingDone = true;
+  introEnter.focus();
+}
+
+function typeLines(done) {
+  const totalChars = LINES.reduce((sum, line) => sum + line.text.length, 0);
+  const speed = Math.max(8, Math.round(900 / totalChars));
+  let lineIndex = 0;
+  let charIndex = 0;
+
+  const tick = () => {
+    const current = LINES[lineIndex];
+    if (!current || !current.el) {
+      done();
+      return;
+    }
+    if (charIndex < current.text.length) {
+      current.el.textContent += current.text[charIndex];
+      charIndex += 1;
+      window.setTimeout(tick, speed);
+      return;
+    }
+    lineIndex += 1;
+    charIndex = 0;
+    if (lineIndex < LINES.length) {
+      window.setTimeout(tick, speed);
+    } else {
+      done();
+    }
+  };
+
+  tick();
+}
+
+if (!shouldPlayIntro) {
+  skipIntro();
+} else if (introGate) {
+  introGate.setAttribute('aria-hidden', 'false');
+  typeLines(showEnterButton);
+}
+
+if (introEnter) {
+  introEnter.addEventListener('click', (event) => {
+    event.stopPropagation();
+    enter();
+  });
+}
+
+if (introGate) {
+  introGate.addEventListener('click', () => {
+    enter();
+  });
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && shouldPlayIntro) {
+    event.preventDefault();
+    enter();
+  }
 });
 
-document.addEventListener('click', enter);
-
-// Posts slider
-const cards = document.querySelectorAll('.work-card');
-const prevBtn = document.getElementById('work-prev');
-const nextBtn = document.getElementById('work-next');
-const currentSpan = document.getElementById('work-current');
-let currentIndex = 0;
-
-function showCard(index) {
-  cards.forEach(c => c.classList.remove('active'));
-  cards[index].classList.add('active');
-  currentSpan.textContent = index + 1;
-  currentIndex = index;
-}
-
-if (prevBtn && nextBtn) {
-  prevBtn.addEventListener('click', () => {
-    showCard(currentIndex === 0 ? cards.length - 1 : currentIndex - 1);
-  });
-  nextBtn.addEventListener('click', () => {
-    showCard(currentIndex === cards.length - 1 ? 0 : currentIndex + 1);
-  });
-}
-
-// Home button — scroll to top smoothly
 const navHome = document.getElementById('nav-home');
 if (navHome) {
-  navHome.addEventListener('click', (e) => {
-    e.preventDefault();
+  navHome.addEventListener('click', (event) => {
+    event.preventDefault();
     skipIntro();
-    portfolio.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   });
 }

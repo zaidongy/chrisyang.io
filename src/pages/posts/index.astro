@@ -2,17 +2,20 @@
 import '../../styles/global.css';
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import { formatPostDate, formatTag, isoDate, postSlug } from '../../lib/site';
 
 const posts = (await getCollection('posts')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 ---
 
-<Layout title="/posts — chrisyang.io" class="post-page">
-  <nav class="nav">
-    <a href="/" class="nav-brand">~/chrisyang</a>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"></button>
-  </nav>
+<Layout
+  title="/posts — chrisyang.io"
+  description="Writing on ServiceNow architecture, AI, and the craft of building platforms that last."
+  class="post-page"
+>
+  <SiteNav variant="page" />
 
   <section class="section posts-list-section">
     <div class="section-inner">
@@ -20,11 +23,13 @@ const posts = (await getCollection('posts')).sort(
       <div class="posts-list">
         {posts.map((post) => (
           <div class="post-list-item">
-            <span class="work-type">// {post.data.tag}</span>
-            <h3><a href={`/posts/${post.id.replace(/\.md$/, '')}`} class="post-title-link">{post.data.title}</a></h3>
-            <time class="post-date">{post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>
+            <div class="post-card-meta">
+              <span class="work-type">// {formatTag(post.data.tag)}</span>
+              <time class="post-date" datetime={isoDate(post.data.pubDate)}>{formatPostDate(post.data.pubDate)}</time>
+            </div>
+            <h3><a href={`/posts/${postSlug(post.id)}`} class="post-title-link">{post.data.title}</a></h3>
             <p>{post.data.summary ?? post.data.description}</p>
-            <a href={`/posts/${post.id.replace(/\.md$/, '')}`} class="work-link">read post →</a>
+            <a href={`/posts/${postSlug(post.id)}`} class="work-link">read post -&gt;</a>
           </div>
         ))}
       </div>

@@ -1,5 +1,22 @@
 ---
-const { title, class: bodyClass } = Astro.props;
+import { DEFAULT_DESCRIPTION, SITE_NAME } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogType?: string;
+  class?: string;
+}
+
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  ogType = 'website',
+  class: bodyClass,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://chrisyang.io');
+const canonical = new URL(Astro.url.pathname, site).href;
 ---
 
 <!doctype html>
@@ -8,7 +25,19 @@ const { title, class: bodyClass } = Astro.props;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>" />
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="chrisyang.io posts" href="/rss.xml" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-W48ETPHDBB"></script>
   <script>
@@ -25,8 +54,10 @@ const { title, class: bodyClass } = Astro.props;
         theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       }
       if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      document.documentElement.classList.add('js');
     })();
   </script>
+  <slot name="head" />
 </head>
 <body class={bodyClass}>
   <slot />
