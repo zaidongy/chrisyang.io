@@ -23,7 +23,8 @@ const canonical = new URL(Astro.url.pathname, site).href;
 <html lang="en" class={bodyClass}>
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -54,6 +55,8 @@ const canonical = new URL(Astro.url.pathname, site).href;
         theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       }
       if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.setAttribute('content', theme === 'light' ? '#f8f9fa' : '#0a0a0a');
       document.documentElement.classList.add('js');
     })();
   </script>
@@ -61,5 +64,6 @@ const canonical = new URL(Astro.url.pathname, site).href;
 </head>
 <body class={bodyClass}>
   <slot />
+  <script src="../scripts/nav-pin.js"></script>
 </body>
 </html>
