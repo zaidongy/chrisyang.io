@@ -1,3 +1,5 @@
+import { getPageScroller, getHashTarget as getSharedHashTarget } from './page-scroller.js';
+
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const portfolio = document.getElementById('portfolio');
 
@@ -18,22 +20,13 @@ function revealNode(el, { instant = false } = {}) {
 }
 
 function getHashTarget() {
-  const { hash } = window.location;
-  if (!hash || hash === '#') return null;
-
-  const id = decodeURIComponent(hash.slice(1));
-  const byId = document.getElementById(id);
-  if (byId) return byId;
-
-  try {
-    return document.querySelector(hash);
-  } catch {
-    return null;
-  }
+  return getSharedHashTarget();
 }
 
 function isInOrAboveViewport(el) {
-  return el.getBoundingClientRect().top < window.innerHeight;
+  const scroller = getPageScroller();
+  const viewBottom = scroller ? scroller.getBoundingClientRect().bottom : window.innerHeight;
+  return el.getBoundingClientRect().top < viewBottom;
 }
 
 function revealSettled({ instant = false } = {}) {
@@ -81,7 +74,7 @@ function initReveals({ instant = false } = {}) {
           revealNode(entry.target);
         });
       },
-      { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+      { root: getPageScroller(), rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
     );
 
     nodes.forEach((node) => observer.observe(node));
@@ -110,10 +103,11 @@ window.addEventListener('hashchange', onHashChange);
 window.addEventListener('load', () => {
   if (revealsReady) scheduleRevealSettled(Boolean(getHashTarget()));
 });
-window.addEventListener('scrollend', () => {
+const scrollTarget = getPageScroller() || window;
+scrollTarget.addEventListener('scrollend', () => {
   if (revealsReady) revealSettled({ instant: Boolean(getHashTarget()) });
 });
-window.addEventListener(
+scrollTarget.addEventListener(
   'scroll',
   () => {
     if (revealsReady && getHashTarget()) revealSettled({ instant: true });

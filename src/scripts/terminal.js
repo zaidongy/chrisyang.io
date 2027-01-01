@@ -1,3 +1,5 @@
+import { scrollPageTo } from './page-scroller.js';
+
 const introGate = document.getElementById('intro-gate');
 const introEnter = document.getElementById('intro-enter');
 const promptText = document.getElementById('intro-prompt-text');
@@ -89,6 +91,6 @@ if (navHome) {
   navHome.addEventListener('click', (event) => {
     event.preventDefault();
     skipIntro();
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    scrollPageTo(0, prefersReducedMotion ? 'auto' : 'smooth');
   });
 }

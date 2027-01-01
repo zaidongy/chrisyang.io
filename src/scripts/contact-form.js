@@ -1,3 +1,5 @@
+import { getPageScroller, scrollToHash } from './page-scroller.js';
+
 const form = document.getElementById('contact-form');
 const submitBtn = document.getElementById('contact-submit');
 const statusEl = document.getElementById('contact-status');
@@ -14,7 +16,12 @@ function setStatus(kind, html) {
 
 function focusAboutForm() {
   const about = document.getElementById('about');
-  about?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  if (getPageScroller()) {
+    if (location.hash !== '#about') history.replaceState(null, '', '#about');
+    scrollToHash({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  } else {
+    about?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  }
   window.setTimeout(() => {
     nameInput?.focus();
   }, prefersReducedMotion ? 0 : 350);

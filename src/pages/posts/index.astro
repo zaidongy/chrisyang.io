@@ -17,32 +17,34 @@ const posts = (await getCollection('posts')).sort(
 >
   <SiteNav variant="page" />
 
-  <section class="section posts-list-section">
-    <div class="section-inner">
-      <h2 class="section-heading">/posts</h2>
-      <div class="posts-list">
-        {posts.map((post) => (
-          <div class="post-list-item">
-            <div class="post-card-meta">
-              <span class="work-type">// {formatTag(post.data.tag)}</span>
-              <time class="post-date" datetime={isoDate(post.data.pubDate)}>{formatPostDate(post.data.pubDate)}</time>
+  <div class="page-scroll">
+    <section class="section posts-list-section">
+      <div class="section-inner">
+        <h2 class="section-heading">/posts</h2>
+        <div class="posts-list">
+          {posts.map((post) => (
+            <div class="post-list-item">
+              <div class="post-card-meta">
+                <span class="work-type">// {formatTag(post.data.tag)}</span>
+                <time class="post-date" datetime={isoDate(post.data.pubDate)}>{formatPostDate(post.data.pubDate)}</time>
+              </div>
+              <h3><a href={`/posts/${postSlug(post.id)}`} class="post-title-link">{post.data.title}</a></h3>
+              <p>{post.data.summary ?? post.data.description}</p>
+              <a href={`/posts/${postSlug(post.id)}`} class="work-link">read post -&gt;</a>
             </div>
-            <h3><a href={`/posts/${postSlug(post.id)}`} class="post-title-link">{post.data.title}</a></h3>
-            <p>{post.data.summary ?? post.data.description}</p>
-            <a href={`/posts/${postSlug(post.id)}`} class="work-link">read post -&gt;</a>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="footer">
-    <span>© 2026 Chris Yang. All rights reserved.</span>
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/zaidongy/" target="_blank" rel="noopener">linkedin</a>
-      <a href="https://github.com/zaidongy" target="_blank" rel="noopener">github</a>
-      <a href="mailto:chris@chrisyang.io">email</a>
-    </div>
-  </footer>
+    <footer class="footer">
+      <span>© 2026 Chris Yang. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/zaidongy/" target="_blank" rel="noopener">linkedin</a>
+        <a href="https://github.com/zaidongy" target="_blank" rel="noopener">github</a>
+        <a href="mailto:chris@chrisyang.io">email</a>
+      </div>
+    </footer>
+  </div>
   <script src="../../scripts/theme-toggle.js"></script>
 </Layout>

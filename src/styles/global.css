@@ -35,10 +35,7 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-html {
-  overflow-x: clip;
-}
-
+html,
 body {
   overflow-x: visible;
   overflow-y: visible;
@@ -153,6 +150,7 @@ html.intro-leaving.intro-boom .intro-gate {
   padding-top: var(--nav-height);
   opacity: 1;
   transform: none;
+  overflow-x: clip;
 }
 
 html.intro-pending .portfolio {
@@ -174,10 +172,11 @@ html.intro-boom .portfolio {
 /* Nav */
 .nav-shield {
   position: fixed;
-  top: 0;
+  top: -100lvh;
   left: 0;
   right: 0;
-  height: var(--nav-height);
+  width: 100%;
+  height: calc(100lvh + var(--nav-height));
   background-color: var(--bg);
   z-index: 19;
   pointer-events: none;
@@ -200,6 +199,17 @@ html.intro-boom .portfolio {
   border-bottom: 1px solid var(--border);
   z-index: 20;
   font-size: 13px;
+}
+
+.nav::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 100lvh;
+  background-color: var(--bg);
+  pointer-events: none;
 }
 
 html.intro-pending .nav,
@@ -757,6 +767,15 @@ body.post-page {
   padding-top: var(--nav-height);
 }
 
+body.post-page .page-scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-height: calc(100vh - var(--nav-height));
+  width: 100%;
+  overflow-x: clip;
+}
+
 body.post-page::before {
   display: none;
 }
@@ -974,6 +993,7 @@ body.post-page::before {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html.home-page { scroll-snap-type: none; }
+  .page-scroll { scroll-behavior: auto; }
   .portfolio,
   html.intro-leaving .intro-gate,
   html.intro-leaving .intro-prompt,
@@ -996,8 +1016,36 @@ body.post-page::before {
 
 /* Mobile */
 @media (max-width: 767px) {
-  html.home-page { scroll-snap-type: y proximity; }
-  .nav { padding: env(safe-area-inset-top, 0px) 16px 0; font-size: 12px; }
+  html.home-page { scroll-snap-type: none; }
+  html,
+  body {
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .page-scroll {
+    height: 100dvh;
+    overflow-x: clip;
+    overflow-y: auto;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-top: var(--nav-height);
+    scroll-behavior: smooth;
+  }
+  body.post-page {
+    padding-top: 0;
+  }
+  body.post-page .page-scroll {
+    padding-top: var(--nav-height);
+    min-height: 100dvh;
+  }
+  .nav {
+    padding: env(safe-area-inset-top, 0px) 16px 0;
+    font-size: 12px;
+    background-color: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
   .nav-links { gap: 12px; }
   .hero { padding: 64px 16px 48px; }
   .section { padding: 48px 16px; }
@@ -1019,6 +1067,14 @@ body.post-page::before {
   .footer { flex-direction: column; gap: 12px; text-align: center; }
   .post-article { padding: 32px 16px; }
   img, pre, table { max-width: 100%; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .nav {
+    background-color: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 /* ── Theme toggle button ── */

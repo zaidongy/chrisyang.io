@@ -64,5 +64,8 @@ const canonical = new URL(Astro.url.pathname, site).href;
 </head>
 <body class={bodyClass}>
   <slot />
+  <script>
+    import '../scripts/page-scroller-init.js';
+  </script>
 </body>
 </html>
