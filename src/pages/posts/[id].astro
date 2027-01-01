@@ -25,28 +25,30 @@ const { Content } = await render(post);
 >
   <SiteNav variant="page" />
 
-  <article class="post-article">
-    <span class="work-type">// {formatTag(post.data.tag)}</span>
-    <h1 class="post-title">{post.data.title}</h1>
-    <time class="post-date" datetime={isoDate(post.data.pubDate)}>{formatPostDate(post.data.pubDate)}</time>
-    {post.data.summary && (
-      <aside class="post-summary">
-        <p>{post.data.summary}</p>
-      </aside>
-    )}
-    <div class="post-body">
-      <Content />
-    </div>
-    <a href="/posts/" class="work-link">&larr; back to posts</a>
-  </article>
+  <div class="page-scroll">
+    <article class="post-article">
+      <span class="work-type">// {formatTag(post.data.tag)}</span>
+      <h1 class="post-title">{post.data.title}</h1>
+      <time class="post-date" datetime={isoDate(post.data.pubDate)}>{formatPostDate(post.data.pubDate)}</time>
+      {post.data.summary && (
+        <aside class="post-summary">
+          <p>{post.data.summary}</p>
+        </aside>
+      )}
+      <div class="post-body">
+        <Content />
+      </div>
+      <a href="/posts/" class="work-link">&larr; back to posts</a>
+    </article>
 
-  <footer class="footer">
-    <span>&copy; 2026 Chris Yang. All rights reserved.</span>
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/zaidongy/" target="_blank" rel="noopener">linkedin</a>
-      <a href="https://github.com/zaidongy" target="_blank" rel="noopener">github</a>
-      <a href="mailto:chris@chrisyang.io">email</a>
-    </div>
-  </footer>
+    <footer class="footer">
+      <span>&copy; 2026 Chris Yang. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/zaidongy/" target="_blank" rel="noopener">linkedin</a>
+        <a href="https://github.com/zaidongy" target="_blank" rel="noopener">github</a>
+        <a href="mailto:chris@chrisyang.io">email</a>
+      </div>
+    </footer>
+  </div>
   <script src="../../scripts/theme-toggle.js"></script>
 </Layout>

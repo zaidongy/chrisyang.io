@@ -1,3 +1,5 @@
+import { getPageScroller, getScrollTop } from './page-scroller.js';
+
 const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
 const sections = ['services', 'posts', 'about']
   .map((id) => document.getElementById(id))
@@ -30,9 +32,9 @@ if (links.length && sections.length && 'IntersectionObserver' in window) {
         return;
       }
 
-      if (window.scrollY < 80) setActive(null);
+      if (getScrollTop() < 80) setActive(null);
     },
-    { root: null, rootMargin: '-56px 0px -45% 0px', threshold: [0.15, 0.35, 0.6] }
+    { root: getPageScroller(), rootMargin: '-56px 0px -45% 0px', threshold: [0.15, 0.35, 0.6] }
   );
 
   sections.forEach((section) => observer.observe(section));
