@@ -1032,6 +1032,9 @@ body.post-page::before {
     scroll-padding-top: var(--nav-height);
     scroll-behavior: smooth;
   }
+  .page-scroll > * {
+    flex-shrink: 0;
+  }
   body.post-page {
     padding-top: 0;
   }
